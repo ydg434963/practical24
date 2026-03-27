@@ -1,0 +1,145 @@
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    setlocale(0, "");
+    int arr[7];
+
+    // Пользователь инициализирует массив
+    cout << "[ + ] Инициализация массива на 7 элементов:" << endl;
+    for (int i = 0; i < 7; i++) {
+        cout << "[ + ] Инициализация | ячейка " << i << ": ";
+        cin >> arr[i];
+    }
+
+    int choice;
+    int value;
+
+    do {
+        // Вывод меню
+        cout << "\n[ + ] Настройки массива:" << endl;
+        cout << endl;
+        cout << "[ 1 ] Сортировка по возрастанию" << endl;
+        cout << "[ 2 ] Сортировка по убыванию" << endl;
+        cout << "[ 3 ] Перемножить массив" << endl;
+        cout << "[ 4 ] Сложить массив" << endl;
+        cout << "[ 5 ] Разделить массив" << endl;
+        cout << "[ 9 ] Задать новые значения массиву" << endl;
+        cout << "[ 0 ] Выход" << endl;
+        cout << endl;
+        cout << "[ + ] Ввод: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            // Сортировка по возрастанию
+            int temp[7];
+            for (int i = 0; i < 7; i++) {
+                temp[i] = arr[i];
+            }
+
+            for (int i = 0; i < 6; i++) {
+                for (int j = i + 1; j < 7; j++) {
+                    if (temp[i] > temp[j]) {
+                        int t = temp[i];
+                        temp[i] = temp[j];
+                        temp[j] = t;
+                    }
+                }
+            }
+
+            cout << "[ + ] Массив по возрастанию: ";
+            for (int i = 0; i < 7; i++) {
+                cout << temp[i] << " ";
+            }
+            cout << endl;
+
+        }
+        else if (choice == 2) {
+            // Сортировка по убыванию
+            int temp[7];
+            for (int i = 0; i < 7; i++) {
+                temp[i] = arr[i];
+            }
+
+            for (int i = 0; i < 6; i++) {
+                for (int j = i + 1; j < 7; j++) {
+                    if (temp[i] < temp[j]) {
+                        int t = temp[i];
+                        temp[i] = temp[j];
+                        temp[j] = t;
+                    }
+                }
+            }
+
+            cout << "[ + ] Массив по убыванию: ";
+            for (int i = 0; i < 7; i++) {
+                cout << temp[i] << " ";
+            }
+            cout << endl;
+
+        }
+        else if (choice == 3) {
+            // Перемножение массива
+            cout << "[ + ] Введите число для умножения: ";
+            cin >> value;
+
+            cout << "[ + ] Результат умножения: ";
+            for (int i = 0; i < 7; i++) {
+                cout << arr[i] * value << " ";
+            }
+            cout << endl;
+
+        }
+        else if (choice == 4) {
+            // Сложение массива
+            cout << "[ + ] Введите число для сложения: ";
+            cin >> value;
+
+            cout << "[ + ] Результат сложения: ";
+            for (int i = 0; i < 7; i++) {
+                cout << arr[i] + value << " ";
+            }
+            cout << endl;
+
+        }
+        else if (choice == 5) {
+            // Деление массива
+            cout << "[ + ] Введите число для деления: ";
+            cin >> value;
+
+            if (value != 0) {
+                cout << "[ + ] Результат деления: ";
+                for (int i = 0; i < 7; i++) {
+                    cout << arr[i] / value << " ";
+                }
+                cout << endl;
+            }
+            else {
+                cout << "[ ! ] Ошибка: деление на ноль невозможно!" << endl;
+            }
+
+        }
+        else if (choice == 9) {
+            // Задать новые значения
+            cout << "[ + ] Введите новые значения:" << endl;
+            for (int i = 0; i < 7; i++) {
+                cout << "[ + ] ячейка " << i << ": ";
+                cin >> arr[i];
+            }
+            cout << "[ + ] Массив обновлен!" << endl;
+
+        }
+        else if (choice == 0) {
+            cout << "[ + ] Программа завершена!" << endl;
+
+        }
+        else {
+            cout << "[ ! ] Неверный выбор! Попробуйте снова." << endl;
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
